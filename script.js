@@ -43,6 +43,42 @@ if (menuToggle && navbar) {
 
 }
 
+// ==========================================
+// LOGO NAME TRANSITION ON SCROLL
+// ==========================================
+
+const heroSection = document.querySelector(".hero");
+const siteLogo = document.querySelector(".logo");
+
+function updateLogoOnScroll() {
+
+    if (!heroSection || !siteLogo) return;
+
+    const heroBottom = heroSection.getBoundingClientRect().bottom;
+
+    // Reveal company name after leaving the hero section
+
+    if (heroBottom <= 100) {
+        siteLogo.classList.add("logo-scrolled");
+    } else {
+        siteLogo.classList.remove("logo-scrolled");
+    }
+
+}
+
+// Detect scrolling
+
+window.addEventListener("scroll", updateLogoOnScroll, {
+    passive: true
+});
+
+// Handle page load and browser resizing
+
+window.addEventListener("resize", updateLogoOnScroll);
+
+updateLogoOnScroll();
+
+
 
 // 2. CONTACT FORM FUNCTIONALITY
 
