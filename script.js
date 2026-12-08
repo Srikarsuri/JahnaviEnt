@@ -4,7 +4,7 @@
 // ==========================================
 
 
-// 1. MOBILE NAVIGATION MENU
+// 1. MOBILE NAVIGATION
 
 const menuToggle = document.getElementById("menu-toggle");
 const navbar = document.getElementById("navbar");
@@ -18,23 +18,16 @@ if (menuToggle && navbar) {
         const isOpen = navbar.classList.contains("active");
 
         menuToggle.classList.toggle("active", isOpen);
-
         menuToggle.setAttribute("aria-expanded", isOpen);
 
     });
 
-
-    // Close menu when a navigation link is clicked
-
-    const navLinks = navbar.querySelectorAll("a");
-
-    navLinks.forEach(function (link) {
+    navbar.querySelectorAll("a").forEach(function (link) {
 
         link.addEventListener("click", function () {
 
             navbar.classList.remove("active");
             menuToggle.classList.remove("active");
-
             menuToggle.setAttribute("aria-expanded", "false");
 
         });
@@ -43,44 +36,36 @@ if (menuToggle && navbar) {
 
 }
 
-// ==========================================
-// LOGO NAME TRANSITION ON SCROLL
-// ==========================================
 
-const heroSection = document.querySelector(".hero");
-const siteLogo = document.querySelector(".logo");
+// 2. STICKY HEADER + LOGO TRANSITION
 
-function updateLogoOnScroll() {
+const siteHeader = document.querySelector(".header");
+const siteLogo = document.getElementById("site-logo");
 
-    if (!heroSection || !siteLogo) return;
+function updateScrollState() {
 
-    const heroBottom = heroSection.getBoundingClientRect().bottom;
+    const isScrolled = window.scrollY > 40;
 
-    // Reveal company name after leaving the hero section
+    if (siteHeader) {
+        siteHeader.classList.toggle("header-scrolled", isScrolled);
+    }
 
-    if (heroBottom <= 100) {
-        siteLogo.classList.add("logo-scrolled");
-    } else {
-        siteLogo.classList.remove("logo-scrolled");
+    if (siteLogo) {
+        siteLogo.classList.toggle("logo-scrolled", isScrolled);
     }
 
 }
 
-// Detect scrolling
-
-window.addEventListener("scroll", updateLogoOnScroll, {
+window.addEventListener("scroll", updateScrollState, {
     passive: true
 });
 
-// Handle page load and browser resizing
+window.addEventListener("resize", updateScrollState);
 
-window.addEventListener("resize", updateLogoOnScroll);
-
-updateLogoOnScroll();
+updateScrollState();
 
 
-
-// 2. CONTACT FORM FUNCTIONALITY
+// 3. CONTACT FORM
 
 const contactForm = document.getElementById("contact-form");
 
@@ -90,31 +75,18 @@ if (contactForm) {
 
         event.preventDefault();
 
-        // Get customer details
-
         const name = document.getElementById("name").value.trim();
-
         const email = document.getElementById("email").value.trim();
-
         const phone = document.getElementById("phone").value.trim();
-
         const service = document.getElementById("service").value;
-
         const message = document.getElementById("message").value.trim();
-
-
-        // Validate form details
 
         if (!name || !email || !phone || !service || !message) {
 
             alert("Please fill in all the required fields.");
-
             return;
 
         }
-
-
-        // Prepare enquiry email
 
         const subject = encodeURIComponent(
             "New Business Enquiry - " + service
@@ -123,21 +95,13 @@ if (contactForm) {
         const body = encodeURIComponent(
 
             "NEW CUSTOMER ENQUIRY\n\n" +
-
             "Name: " + name + "\n" +
-
             "Email: " + email + "\n" +
-
             "Phone: " + phone + "\n" +
-
             "Requirement: " + service + "\n\n" +
-
             "Project Details:\n" + message
 
         );
-
-
-        // Open customer's default email application
 
         const mailtoLink =
             "mailto:contact@jahnavienterprises.com" +
@@ -151,7 +115,7 @@ if (contactForm) {
 }
 
 
-// 3. AUTOMATIC FOOTER YEAR
+// 4. AUTOMATIC FOOTER YEAR
 
 const footerCopyright = document.querySelector(".footer-bottom p");
 
@@ -163,36 +127,8 @@ if (footerCopyright) {
 
 }
 
-// ==========================================
-// STICKY HEADER ON SCROLL
-// ==========================================
 
-const siteHeader = document.querySelector(".header");
-
-if (siteHeader) {
-
-    function updateHeader() {
-
-        if (window.scrollY > 40) {
-            siteHeader.classList.add("header-scrolled");
-        } else {
-            siteHeader.classList.remove("header-scrolled");
-        }
-
-    }
-
-    window.addEventListener(
-        "scroll",
-        updateHeader,
-        { passive: true }
-    );
-
-    updateHeader();
-
-}
-// ==========================================
-// SCROLL REVEAL - PREMIUM ENTRANCE EFFECTS
-// ==========================================
+// 5. SCROLL REVEAL ANIMATIONS
 
 (function () {
 
@@ -204,6 +140,7 @@ if (siteHeader) {
     }
 
     const revealGroups = [
+
         ".section-heading",
         ".commitment-card",
         ".product-card",
@@ -216,6 +153,7 @@ if (siteHeader) {
         ".roadmap-list p",
         ".about-grid > *",
         ".contact-grid > *"
+
     ];
 
     const revealElements = new Set();
@@ -240,6 +178,7 @@ if (siteHeader) {
     });
 
     const observer = new IntersectionObserver(
+
         function (entries, observer) {
 
             entries.forEach(function (entry) {
@@ -247,7 +186,6 @@ if (siteHeader) {
                 if (entry.isIntersecting) {
 
                     entry.target.classList.add("is-visible");
-
                     observer.unobserve(entry.target);
 
                 }
@@ -255,10 +193,12 @@ if (siteHeader) {
             });
 
         },
+
         {
             threshold: 0.12,
             rootMargin: "0px 0px -35px 0px"
         }
+
     );
 
     revealElements.forEach(function (element) {
