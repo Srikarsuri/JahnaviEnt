@@ -162,3 +162,107 @@ if (footerCopyright) {
         " Jahnavi Enterprises. All Rights Reserved.";
 
 }
+
+// ==========================================
+// STICKY HEADER ON SCROLL
+// ==========================================
+
+const siteHeader = document.querySelector(".header");
+
+if (siteHeader) {
+
+    function updateHeader() {
+
+        if (window.scrollY > 40) {
+            siteHeader.classList.add("header-scrolled");
+        } else {
+            siteHeader.classList.remove("header-scrolled");
+        }
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateHeader,
+        { passive: true }
+    );
+
+    updateHeader();
+
+}
+// ==========================================
+// SCROLL REVEAL - PREMIUM ENTRANCE EFFECTS
+// ==========================================
+
+(function () {
+
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    const revealGroups = [
+        ".section-heading",
+        ".commitment-card",
+        ".product-card",
+        ".manufacturing-grid > *",
+        ".machine-item",
+        ".process-item",
+        ".industry-item",
+        ".expertise-grid li",
+        ".strength-item",
+        ".roadmap-list p",
+        ".about-grid > *",
+        ".contact-grid > *"
+    ];
+
+    const revealElements = new Set();
+
+    revealGroups.forEach(function (selector) {
+
+        document.querySelectorAll(selector).forEach(function (element, index) {
+
+            if (revealElements.has(element)) return;
+
+            revealElements.add(element);
+
+            element.classList.add("reveal-on-scroll");
+
+            element.style.setProperty(
+                "--reveal-delay",
+                `${Math.min(index, 5) * 75}ms`
+            );
+
+        });
+
+    });
+
+    const observer = new IntersectionObserver(
+        function (entries, observer) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+})();
